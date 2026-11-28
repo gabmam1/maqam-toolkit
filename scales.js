@@ -10,11 +10,10 @@ export const MAQAMS = {
     // The third (350) and seventh (1050) degrees are the quarter-tone ones.
     cents: [0, 200, 350, 500, 700, 900, 1050, 1200],
   },
-  // TODO 1: add more maqamat (e.g. Bayati, Hijaz, Sikah).
-  // Tunings differ between traditions, so choose the values you actually hear.
-  bayat: {
+  // one semitone is equal to 100 cent and 1200 equal to one octave  
+  bayati: {
     name: 'Bayati',
-    cents: [0, 200, 350, 500, 700, 900, 1050, 1200], 
+    cents: [0, 150, 300, 500, 700, 800, 1000, 1200], 
   },
   
   hijaz: {
@@ -29,16 +28,13 @@ export function midiToFreq(midi) {
   return 440 * 2 ** ((midi - 69) / 12);
 }
 
-// TODO 2: how many cents is `freq` above `refFreq`?
 // Formula: cents = 1200 * log2(f / f_ref)
 // Sanity checks: freq == refFreq -> 0, freq == 2 * refFreq -> 1200.
 // 1200  in CENTS_PER_OCTAVE because 12 halftones * 100 cent = 1200 cent per oktav
-//export so other files can use it
 export function freqToCents(freq, refFreq) {
   return CENTS_PER_OCTAVE * Math.log2(freq/refFreq); 
 }
 
-// TODO 3: find the scale degree closest to a note.
 // Input:  `cents` = how far above the tonic the played note is (can be > 1200 or < 0),
 //         `scaleCents` = the list from MAQAMS, e.g. [0, 200, 350, ...].
 // Output: { index, targetCents, deviation } where deviation = cents - targetCents.
