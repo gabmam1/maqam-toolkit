@@ -1,0 +1,168 @@
+/* style.css - shared look for maqam-toolkit (drone and tuner pages).
+   Classical feel: warm paper, serif type, burgundy and gold accents. */
+
+/* 1. All colours and sizes in one place. Change a value here, the whole site follows. */
+:root {
+  --paper: #f5efe1;
+  --paper-dark: #ebe2cc;
+  --card: #fbf7ec;
+  --ink: #2a2118;
+  --ink-soft: #6a5d4d;
+  --burgundy: #6b1d2a;
+  --burgundy-dark: #4d1520;
+  --gold: #b08d3c;
+  --radius: 4px;
+  --font-serif: Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
+}
+
+/* 2. Page */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: radial-gradient(circle at top, var(--card) 0%, var(--paper) 55%, var(--paper-dark) 100%);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+}
+
+/* The card: a thin gold frame with a second thin line inside it. */
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2rem 2rem 2.5rem;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 6px var(--card),
+    inset 0 0 0 7px var(--gold),
+    0 10px 30px rgba(42, 33, 24, 0.12);
+}
+
+/* 3. Text */
+h1 {
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font-weight: normal;
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+/* A short gold rule under the heading. */
+h1::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 1px;
+  margin: 0.75rem auto 0;
+  background: var(--gold);
+}
+
+p {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* 4. One control per row: label on the left, control on the right. */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(176, 141, 60, 0.35);
+}
+
+label,
+.row span {
+  font-size: 1.05rem;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.pair {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 5. Controls */
+select {
+  font: inherit;
+  color: var(--ink);
+  background: #fffdf7;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.6rem;
+}
+
+input[type="range"] {
+  width: 10rem;
+  accent-color: var(--burgundy);
+}
+
+input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--burgundy);
+}
+
+/* Readout numbers: equal-width digits so the number does not jitter while it updates. */
+output {
+  min-width: 6rem;
+  text-align: right;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--burgundy);
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 1.75rem;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  color: var(--paper);
+  background: var(--burgundy);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: var(--burgundy-dark);
+}
+
+/* Playing / listening state: the script sets aria-pressed="true". */
+button[aria-pressed="true"] {
+  background: var(--ink);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 6. Narrow screens (phones) */
+@media (max-width: 30rem) {
+  main {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+}
