@@ -24,6 +24,9 @@ const DEFAULT_NOTE = 'D';
 const DEFAULT_OCTAVE = 4;
 const OCTAVES = [3, 4, 5];
 
+const MIN_LEVEL = 0.01; // about -40 dBFS: quieter than this is treated as silence
+
+
 Object.entries(MAQAMS).forEach(([key, maqam]) => {
   const isDefault = key === DEFAULT_MAQAM;
   maqamSelect.add(new Option(maqam.name, key, isDefault, isDefault));
@@ -118,6 +121,15 @@ function smoothFreq(freq) {
 }
 
 
+// Root mean square: the "average loudness" of one buffer of samples.
+function rms(buffer) {
+  let sumOfSquares = 0;
+  for (let i = 0; i < buffer.length; i++) {
+    sumOfSquares += buffer[i] * buffer[i];
+  }
+  return Math.sqrt(sumOfSquares / buffer.length);
+}
+
 //the measurement loop, ~60 times per second.
 // Each frame:
 //   1. analyser.getFloatTimeDomainData(samples)
@@ -131,8 +143,9 @@ function loop(now = performance.now()) {
   if (!running) return;
 
   analyser.getFloatTimeDomainData(samples);
-  const freq = smoothFreq(detectPitch(samples, audioContext.sampleRate));
-
+  const level = rms(samples);
+  const rawFreq = level >= MIN_LEVEL ? detectPitch(samples, audioContext.sampleRate) : null;
+  const freq = smoothFreq(rawFreq);
   // Only touch the screen when a pitch exists, and not more often than
   // every UPDATE_INTERVAL_MS. With no pitch we do nothing, so the last
   // reading stays on the screen.
